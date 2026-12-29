@@ -1,0 +1,33 @@
+# اطلاعات محرمانه
+.env
+.env.*
+!.env.example
+
+# دیتابیس محلی و فایل‌های جانبی آن
+*.db
+!bot_data.sample.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# پشتیبان‌ها و گزارش‌ها
+*.bak
+*.backup
+*.log
+
+# فایل‌های پایتون و محیط مجازی
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ابزارهای توسعه و کش
+.pytest_cache/
+.mypy_cache/
+.coverage
+.DS_Store
+.vscode/
+.idea/
