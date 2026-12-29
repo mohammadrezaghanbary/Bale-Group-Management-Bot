@@ -78,7 +78,7 @@ def log_admin_action(message, action, target_id=None, details=None):
             details
         )
     except sqlite3.Error as error:
-        logger.warning("ثبت اقدام مدیر در دیتابیس ناموفق بود: %s", type(error).__name__)
+        logger.warning("Failed to save admin action to database: %s", type(error).__name__)
 
 
 # آماده شدن ربات
@@ -89,7 +89,8 @@ async def on_ready():
     clear_admin_cache()
     await clear_bot_commands()
 
-    logger.info("ربات متصل شد و دیتابیس آماده است.")
+    logger.info("Bot connected and database is ready.")
+    logger.info("Bot is ready. Open the Bale messenger and send /start to your bot to begin.")
 
 
 # ورود اعضای جدید
@@ -123,9 +124,9 @@ async def on_member_chat_join(message, chat, user):
         await chat.send(final_text)
 
     except sqlite3.Error as error:
-        logger.warning("ثبت ورود عضو ناموفق بود: %s", type(error).__name__)
+        logger.warning("Failed to record member join: %s", type(error).__name__)
     except Exception as error:
-        logger.warning("ارسال خوشامدگویی ناموفق بود: %s", type(error).__name__)
+        logger.warning("Failed to send welcome message: %s", type(error).__name__)
 
 
 # خروج اعضا
@@ -145,7 +146,7 @@ async def on_member_chat_leave(message, chat, user):
         )
 
     except sqlite3.Error as error:
-        logger.warning("ثبت خروج عضو ناموفق بود: %s", type(error).__name__)
+        logger.warning("Failed to record member leave: %s", type(error).__name__)
 
 
 # دریافت پیام‌ها و دستورات
@@ -178,7 +179,7 @@ async def on_message(message: Message):
         try:
             await message.reply(PANEL_DESCRIPTION)
         except Exception as error:
-            logger.warning("ارسال پنل ناموفق بود: %s", type(error).__name__)
+            logger.warning("Failed to send command panel: %s", type(error).__name__)
         return
 
     if command == "/test":
@@ -195,7 +196,7 @@ async def on_message(message: Message):
         try:
             admin_ids = await get_admin_ids(message.chat_id)
         except Exception as error:
-            logger.warning("بررسی مدیران ناموفق بود: %s", type(error).__name__)
+            logger.warning("Failed to check administrators: %s", type(error).__name__)
             await message.reply("❌ در حال حاضر امکان بررسی دسترسی مدیران وجود ندارد.")
             return
 
@@ -283,7 +284,7 @@ async def on_message(message: Message):
             )
 
         except Exception as error:
-            logger.warning("دریافت تعداد اعضا ناموفق بود: %s", type(error).__name__)
+            logger.warning("Failed to get member count: %s", type(error).__name__)
 
             await message.reply(
                 "❌ دریافت تعداد اعضای گروه ناموفق بود. "
@@ -611,7 +612,7 @@ async def on_message(message: Message):
             await message.reply(
                 "❌ خطا در بن کردن کاربر؛ دسترسی ربات را بررسی کن."
             )
-            logger.warning("بن کردن عضو ناموفق بود: %s", type(error).__name__)
+            logger.warning("Failed to ban member: %s", type(error).__name__)
 
         return
 
@@ -652,7 +653,7 @@ async def on_message(message: Message):
             await message.reply(
                 "❌ خطا در آن‌بن کردن کاربر."
             )
-            logger.warning("رفع بن عضو ناموفق بود: %s", type(error).__name__)
+            logger.warning("Failed to unban member: %s", type(error).__name__)
 
         return
 
@@ -727,7 +728,7 @@ async def on_message(message: Message):
                 "❌ خطا در محدود کردن کاربر؛ "
                 "دسترسی ربات و پشتیبانی API را بررسی کن."
             )
-            logger.warning("محدود کردن عضو ناموفق بود: %s", type(error).__name__)
+            logger.warning("Failed to restrict member: %s", type(error).__name__)
 
         return
 
@@ -775,7 +776,7 @@ async def on_message(message: Message):
             await message.reply(
                 "❌ خطا در برداشتن محدودیت کاربر."
             )
-            logger.warning("رفع محدودیت عضو ناموفق بود: %s", type(error).__name__)
+            logger.warning("Failed to remove member restrictions: %s", type(error).__name__)
 
         return
 

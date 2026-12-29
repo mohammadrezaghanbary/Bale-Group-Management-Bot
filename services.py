@@ -36,14 +36,14 @@ async def clear_bot_commands():
                     or not isinstance(result, dict)
                     or not result.get("ok")
                 ):
-                    logger.warning("پاک کردن فهرست فرمان‌ها موفق نبود.")
+                    logger.warning("Could not clear the bot command list.")
                     return False
 
-        logger.info("فهرست فرمان‌های منو پاک شد.")
+        logger.info("Bot command list cleared.")
         return True
 
     except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as error:
-        logger.warning("خطا در پاک کردن فرمان‌ها: %s", type(error).__name__)
+        logger.warning("Error while clearing bot commands: %s", type(error).__name__)
         return False
 
 
@@ -71,7 +71,7 @@ async def get_cached_admin_ids(chat_id):
     except Exception as error:
         # خطای کتابخانه بله نباید جلوی فیلتر پیام‌های عادی را بگیرد.
         _admin_cache[chat_key] = (now + ADMIN_CACHE_FAILURE_TTL, set())
-        logger.warning("دریافت مدیران برای فیلتر پیام ناموفق بود: %s", type(error).__name__)
+        logger.warning("Failed to get administrators for message filtering: %s", type(error).__name__)
         return set()
 
     global _last_cache_cleanup
@@ -162,7 +162,7 @@ async def handle_violation(message, reason):
     try:
         await message.delete()
     except Exception as error:
-        logger.warning("حذف پیام تخلف ناموفق بود: %s", type(error).__name__)
+        logger.warning("Failed to delete violating message: %s", type(error).__name__)
 
     user_id = str(message.from_user.id)
     chat_id = str(message.chat_id)
@@ -171,7 +171,7 @@ async def handle_violation(message, reason):
         warning_count = add_warning(chat_id, user_id)
         warning_text = f"تعداد هشدارهای شما: {warning_count}/{MAX_WARNINGS}"
     except sqlite3.Error as error:
-        logger.error("ثبت هشدار در دیتابیس ناموفق بود: %s", type(error).__name__)
+        logger.error("Failed to save warning to database: %s", type(error).__name__)
         warning_text = "ثبت تعداد هشدارها با خطا روبه‌رو شد."
 
     try:
@@ -180,4 +180,4 @@ async def handle_violation(message, reason):
             f"{warning_text}"
         )
     except Exception as error:
-        logger.warning("ارسال پیام هشدار ناموفق بود: %s", type(error).__name__)
+        logger.warning("Failed to send warning message: %s", type(error).__name__)
